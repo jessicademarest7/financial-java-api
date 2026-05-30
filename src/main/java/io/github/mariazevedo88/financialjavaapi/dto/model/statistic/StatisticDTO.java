@@ -2,7 +2,7 @@ package io.github.mariazevedo88.financialjavaapi.dto.model.statistic;
 
 import java.math.BigDecimal;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 import org.springframework.hateoas.RepresentationModel;
 

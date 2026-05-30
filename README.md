@@ -159,19 +159,19 @@ All `BigDecimal` values always contain exactly two decimal places, e.g: `15.385`
 
 This project was developed with:
 
-* **Java 11 (Java Development Kit - JDK: 11.0.7)**
-* **Spring Boot 2.3.4**
-* **Spring Admin Client 2.3.0**
+* **Java 17 (Java Development Kit - JDK: 17)**
+* **Spring Boot 3.3.6**
+* **Spring Admin Client 3.3.6**
 * **Maven**
 * **JUnit 5**
-* **Surfire**
+* **Surefire / Failsafe**
 * **PostgreSQL 12**
-* **Flyway 6.4.4**
-* **Swagger 3.0.0**
-* **Model Mapper 2.3.8**
+* **Flyway**
+* **springdoc-openapi 2.6.0 (OpenAPI 3 / Swagger UI)**
+* **Model Mapper 3.2.0**
 * **Heroku**
 * **EhCache**
-* **Bucket4j 4.10.0**
+* **Bucket4j 7.6.0**
 * **Partialize 20.05**
 
 ### Compile and Package
