@@ -3,7 +3,7 @@ package io.github.mariazevedo88.financialjavaapi.dto.model.transaction;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 import org.hibernate.validator.constraints.Length;
 import org.modelmapper.ModelMapper;

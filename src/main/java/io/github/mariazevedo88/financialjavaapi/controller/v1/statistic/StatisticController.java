@@ -23,7 +23,7 @@ import io.github.mariazevedo88.financialjavaapi.model.transaction.Transaction;
 import io.github.mariazevedo88.financialjavaapi.service.statistic.StatisticService;
 import io.github.mariazevedo88.financialjavaapi.service.transaction.TransactionService;
 import io.github.mariazevedo88.financialjavaapi.util.FinancialApiUtil;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
 
 /**
  * SpringBoot RestController that creates all service end-points related to the statistics.
@@ -66,7 +66,7 @@ public class StatisticController {
 	 * 500, 502, 503, 504 - Server Errors: something went wrong on API end (These are rare).
 	 */
 	@GetMapping
-	@ApiOperation(value = "Route to create statistics in the API")
+	@Operation(summary = "Route to create statistics in the API")
 	public ResponseEntity<Response<StatisticDTO>> create(@RequestHeader(value=FinancialApiUtil.HEADER_FINANCIAL_API_VERSION, 
 		defaultValue="${api.version}") String apiVersion, @RequestHeader(value=FinancialApiUtil.HEADER_API_KEY, 
 		defaultValue="${api.key}") String apiKey) {

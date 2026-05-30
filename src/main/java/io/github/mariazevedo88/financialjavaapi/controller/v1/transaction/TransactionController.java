@@ -9,7 +9,7 @@ import java.util.List;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -42,7 +42,7 @@ import io.github.mariazevedo88.financialjavaapi.exception.TransactionNotFoundExc
 import io.github.mariazevedo88.financialjavaapi.model.transaction.Transaction;
 import io.github.mariazevedo88.financialjavaapi.service.transaction.TransactionService;
 import io.github.mariazevedo88.financialjavaapi.util.FinancialApiUtil;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.extern.log4j.Log4j2;
 
 /**
@@ -93,7 +93,7 @@ public class TransactionController {
 	 * @throws BadRequestException 
 	 */
 	@PostMapping
-	@ApiOperation(value = "Route to create a transaction")
+	@Operation(summary = "Route to create a transaction")
 	public ResponseEntity<Response<TransactionDTO>> create(@RequestHeader(value=FinancialApiUtil.HEADER_FINANCIAL_API_VERSION, defaultValue="${api.version}") String apiVersion, 
 			@RequestHeader(value=FinancialApiUtil.HEADER_API_KEY, defaultValue="${api.key}") String apiKey, @Valid @RequestBody TransactionDTO dto, BindingResult result) 
 					throws NotParsableContentException {
@@ -155,7 +155,7 @@ public class TransactionController {
 	 * @throws NotParsableContentException 
 	 */
 	@PutMapping(path = "/{id}")
-	@ApiOperation(value = "Route to update a transaction")
+	@Operation(summary = "Route to update a transaction")
 	public ResponseEntity<Response<TransactionDTO>> update(@RequestHeader(value=FinancialApiUtil.HEADER_FINANCIAL_API_VERSION, defaultValue="${api.version}") String apiVersion, 
 		@RequestHeader(value=FinancialApiUtil.HEADER_API_KEY, defaultValue="${api.key}") String apiKey, @Valid @RequestBody TransactionDTO dto, BindingResult result) 
 		throws TransactionNotFoundException, TransactionInvalidUpdateException, NotParsableContentException {
@@ -216,7 +216,7 @@ public class TransactionController {
 	 * @throws TransactionNotFoundException 
 	 */
 	@GetMapping
-	@ApiOperation(value = "Route to find all transactions of the API in a period of time")
+	@Operation(summary = "Route to find all transactions of the API in a period of time")
 	public ResponseEntity<Response<Page<TransactionDTO>>> findAllBetweenDates(@RequestHeader(value=FinancialApiUtil.HEADER_FINANCIAL_API_VERSION, defaultValue="${api.version}") 
 		String apiVersion, @RequestHeader(value=FinancialApiUtil.HEADER_API_KEY, defaultValue="${api.key}") String apiKey, @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") 
 	    LocalDate startDate, @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate endDate, @PageableDefault(page = 1, size = 10, sort = {"id"}) Pageable pageable) 
@@ -276,7 +276,7 @@ public class TransactionController {
 	 * @throws TransactionNotFoundException
 	 */
 	@GetMapping(value = "/byNsu/{nsu}")
-	@ApiOperation(value = "Route to find transactions by the NSU in the API")
+	@Operation(summary = "Route to find transactions by the NSU in the API")
 	public ResponseEntity<Response<List<TransactionDTO>>> findByNsu(@RequestHeader(value=FinancialApiUtil.HEADER_FINANCIAL_API_VERSION, defaultValue="${api.version}") 
 		String apiVersion, @RequestHeader(value=FinancialApiUtil.HEADER_API_KEY, defaultValue="${api.key}") String apiKey, 
 		@PathVariable("nsu") String transactionNSU) throws TransactionNotFoundException {
@@ -330,7 +330,7 @@ public class TransactionController {
 	 * @throws TransactionNotFoundException
 	 */
 	@GetMapping(value = "/{id}")
-	@ApiOperation(value = "Route to find a transaction by your id in the API")
+	@Operation(summary = "Route to find a transaction by your id in the API")
 	public ResponseEntity<Response<TransactionDTO>> findById(@RequestHeader(value=FinancialApiUtil.HEADER_FINANCIAL_API_VERSION, defaultValue="${api.version}") 
 		String apiVersion, @RequestHeader(value=FinancialApiUtil.HEADER_API_KEY, defaultValue="${api.key}") String apiKey, @PathVariable("id") Long transactionId,
 		@RequestParam(required = false) String fields) throws TransactionNotFoundException {
@@ -378,7 +378,7 @@ public class TransactionController {
 	 * @throws TransactionNotFoundException 
 	 */
 	@DeleteMapping(value = "/{id}")
-	@ApiOperation(value = "Route to delete a transaction in the API")
+	@Operation(summary = "Route to delete a transaction in the API")
 	public ResponseEntity<Response<String>> delete(@RequestHeader(value=FinancialApiUtil.HEADER_FINANCIAL_API_VERSION, defaultValue="${api.version}") 
 		String apiVersion, @RequestHeader(value=FinancialApiUtil.HEADER_API_KEY, defaultValue="${api.key}") String apiKey, 
 		@PathVariable("id") Long transactionId) throws TransactionNotFoundException {
